@@ -157,6 +157,25 @@ export const BIRTHDAY_FORTUNE_NOTES = [
   '💖 Tanglish Fortune: Un life-la happiness mattum double triple ah vandhute irukkum!',
 ];
 
+export const CAKE_SURPRISE_WISH = {
+  badge: 'Candlelight Surprise Wish • Lights Back On! 🕯️✨',
+  heading: 'Happy Birthday, Dearest Dhivya! 🎂💖',
+  surpriseWish:
+    'The candles went out, the room went dark, and the whole universe quietly caught every single wish in your heart! May every candle you blew out turn into bright mornings, sweet surprises, and pure happiness all year round.',
+  tanglishWish:
+    'Anju candle-um oothitta! Ini un life-la full ah brightness, sirippu, and dream-come-true moments mattum dhaan di! 🌸✨',
+  letterBadge: 'Candlelight Wish Letter 💌🎀',
+  letterGreeting: 'My Dearest Birthday Girl, Dhivya,',
+  letterParagraphs: [
+    'Before the smoke of those five birthday candles even fades into the air, here is a secret wish tucked inside this little letter just for you.',
+    '1st Candle — Endless Happiness: May your days be so bright that you forget what stress even feels like. 2nd Candle — Sweet Smiles: May your signature cute laugh never leave your face. 3rd Candle — Big Dreams: May every goal you whisper silently in your heart come true faster than you imagine.',
+    '4th Candle — Peace & Love: May you always be surrounded by warmth, gentle people, and moments that feel like a warm hug. 5th Candle — Forever Us: May our crazy bestie bond grow sweeter with every birthday candle we light together!',
+  ],
+  letterTanglish:
+    'Cake sweet-ah irukko illaiyo, nee enga life-ku eppovum extra sweetness-aa irukka! Happy Birthday Cutie! 💜🎂',
+  letterSignature: 'Sealed With Candlelight Magic & Bestie Love — Forever Yours 🦋',
+};
+
 export const GRAND_FINALE_COPY = {
   heading: 'HAPPY BIRTHDAY DHIVYA!',
   subtitle:

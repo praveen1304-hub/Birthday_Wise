@@ -149,6 +149,8 @@ export default function App() {
             onWishSparkleSound={sound.playWishSparkleSound}
             onBlowOutSound={sound.playBlowOutSound}
             onCelebrationSound={sound.playCelebrationSound}
+            onLetterOpenSound={sound.playLetterOpenSound}
+            onTapSound={sound.playLockClickSound}
           />
         );
       case 2:

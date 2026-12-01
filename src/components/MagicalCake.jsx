@@ -10,10 +10,15 @@ import {
   Heart,
   Star,
   Flame,
+  Mail,
+  MailOpen,
 } from 'lucide-react';
 import { Candle3D, CssCakeFallback } from './CandleAnimation';
 import { FireworksConfettiCanvas } from './ParticleBackground';
-import { BIRTHDAY_FORTUNE_NOTES } from '../data/birthdayMessages';
+import {
+  BIRTHDAY_FORTUNE_NOTES,
+  CAKE_SURPRISE_WISH,
+} from '../data/birthdayMessages';
 
 const TOTAL_CANDLES = 5;
 
@@ -361,6 +366,8 @@ export default function MagicalCake({
   onWishSparkleSound,
   onBlowOutSound,
   onCelebrationSound,
+  onLetterOpenSound,
+  onTapSound,
 }) {
   const [webglSupported] = useState(checkWebGLSupport);
   const [step, setStep] = useState(1); // 1..6
@@ -371,6 +378,7 @@ export default function MagicalCake({
   const [blowStrength, setBlowStrength] = useState(0);
   const [celebrating, setCelebrating] = useState(false);
   const [fortuneIndex, setFortuneIndex] = useState(null);
+  const [wishLetterOpen, setWishLetterOpen] = useState(false);
 
   const sectionInViewStartedRef = useRef(false);
   const cakeCanvasRef = useRef(null);
@@ -504,6 +512,7 @@ export default function MagicalCake({
   };
 
   const handleResetRitual = () => {
+    onTapSound?.();
     stopMicListener();
     clearLightingTimers();
     sectionInViewStartedRef.current = false;
@@ -511,6 +520,8 @@ export default function MagicalCake({
     setBlownOut(false);
     setWishParticles(false);
     setCelebrating(false);
+    setFortuneIndex(null);
+    setWishLetterOpen(false);
     setMicState('idle');
     setBlowStrength(0);
     setStep(1);
@@ -877,9 +888,15 @@ export default function MagicalCake({
               {step === 6 && (
                 <motion.div
                   key="step-6"
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14 }}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 16,
+                    width: '100%',
+                  }}
                 >
                   <h3
                     className="font-display text-gradient-magic"
@@ -887,20 +904,226 @@ export default function MagicalCake({
                   >
                     WISH SENT WITH LOVE! 🎉🎀
                   </h3>
-                  <p
-                    className="font-script"
+
+                  {/* Post-Blowout Surprise Birthday Wish Card */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.12 }}
                     style={{
-                      fontSize: '1.65rem',
-                      color: '#8f3b74',
+                      width: '100%',
+                      maxWidth: 660,
+                      padding: '20px clamp(16px, 3vw, 26px)',
+                      borderRadius: 22,
+                      border: '2px solid #ffb8d2',
+                      background: 'linear-gradient(155deg, #ffffff 0%, #fff1f7 60%, #f6ebff 100%)',
+                      boxShadow: '0 14px 32px rgba(226, 95, 149, 0.18)',
+                      textAlign: 'center',
                     }}
                   >
-                    “May every little wish in your heart come true.”
-                  </p>
+                    <div className="glass-pill" style={{ marginBottom: 10 }}>
+                      <SparklesIcon size={13} />
+                      <span>{CAKE_SURPRISE_WISH.badge}</span>
+                    </div>
+
+                    <h4
+                      className="font-display text-gradient-magic"
+                      style={{ fontSize: 'clamp(1.2rem, 2.6vw, 1.6rem)', marginBottom: 8 }}
+                    >
+                      {CAKE_SURPRISE_WISH.heading}
+                    </h4>
+
+                    <p
+                      style={{
+                        fontSize: '0.95rem',
+                        color: '#4e2760',
+                        fontWeight: 600,
+                        lineHeight: 1.6,
+                        marginBottom: 10,
+                      }}
+                    >
+                      {CAKE_SURPRISE_WISH.surpriseWish}
+                    </p>
+
+                    <div className="letter-tanglish-callout" style={{ textAlign: 'left', marginTop: 6 }}>
+                      <p
+                        className="font-hand"
+                        style={{ fontSize: '1.38rem', color: '#7c2b6c', fontWeight: 700, lineHeight: 1.3 }}
+                      >
+                        “{CAKE_SURPRISE_WISH.tanglishWish}”
+                      </p>
+                    </div>
+                  </motion.div>
+
+                  {/* Interactive Candlelight Surprise Wish Letter */}
+                  <div style={{ width: '100%', maxWidth: 660 }}>
+                    <AnimatePresence mode="wait">
+                      {!wishLetterOpen ? (
+                        <motion.div
+                          key="cake-letter-closed"
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.96 }}
+                          style={{
+                            padding: '18px 20px',
+                            borderRadius: 20,
+                            border: '2px dashed #e28cb8',
+                            background: 'linear-gradient(135deg, #fff8fb 0%, #f7edff 100%)',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            alignItems: 'center',
+                            gap: 10,
+                          }}
+                        >
+                          <div
+                            style={{
+                              width: 52,
+                              height: 52,
+                              borderRadius: '50%',
+                              background: 'linear-gradient(135deg, #ffd6e6, #eadcff)',
+                              border: '2px solid #ffffff',
+                              display: 'grid',
+                              placeItems: 'center',
+                              boxShadow: '0 6px 16px rgba(226, 95, 149, 0.24)',
+                            }}
+                          >
+                            <Mail size={24} color="#b03472" />
+                          </div>
+                          <p
+                            className="font-hand"
+                            style={{ fontSize: '1.58rem', color: '#8f3b74', fontWeight: 700 }}
+                          >
+                            A Secret Birthday Wish Letter Dropped With Your Cake Glow! 💌✨
+                          </p>
+                          <motion.button
+                            type="button"
+                            whileHover={{ scale: 1.04, y: -2 }}
+                            whileTap={{ scale: 0.96 }}
+                            onClick={() => {
+                              setWishLetterOpen(true);
+                              onLetterOpenSound?.();
+                              onWishSparkleSound?.();
+                            }}
+                            className="magic-btn magic-btn-gold animate-pulse-glow"
+                            style={{ padding: '12px 24px', fontSize: '0.86rem' }}
+                          >
+                            <MailOpen size={17} />
+                            <span>OPEN SURPRISE WISH LETTER 💌</span>
+                          </motion.button>
+                        </motion.div>
+                      ) : (
+                        <motion.article
+                          key="cake-letter-open"
+                          initial={{ opacity: 0, y: 18, scale: 0.95 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.96 }}
+                          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                          className="letter-paper"
+                          style={{ padding: 12, textAlign: 'left' }}
+                        >
+                          <div
+                            className="letter-paper-inner-frame"
+                            style={{ padding: 'clamp(18px, 3.5vw, 28px)' }}
+                          >
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                flexWrap: 'wrap',
+                                gap: 8,
+                                marginBottom: 14,
+                                paddingBottom: 10,
+                                borderBottom: '1.5px solid rgba(214, 121, 166, 0.28)',
+                              }}
+                            >
+                              <span
+                                style={{
+                                  fontSize: '0.78rem',
+                                  fontWeight: 700,
+                                  letterSpacing: '0.09em',
+                                  textTransform: 'uppercase',
+                                  color: '#9e3b76',
+                                }}
+                              >
+                                {CAKE_SURPRISE_WISH.letterBadge}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  onTapSound?.();
+                                  setWishLetterOpen(false);
+                                }}
+                                style={{
+                                  padding: '5px 12px',
+                                  borderRadius: 999,
+                                  border: '1px solid rgba(156, 82, 181, 0.35)',
+                                  background: 'rgba(255, 255, 255, 0.85)',
+                                  color: '#73358d',
+                                  fontSize: '0.74rem',
+                                  fontWeight: 700,
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                Fold Letter
+                              </button>
+                            </div>
+
+                            <p
+                              className="font-hand"
+                              style={{ fontSize: '1.78rem', color: '#892d82', fontWeight: 700, marginBottom: 10 }}
+                            >
+                              {CAKE_SURPRISE_WISH.letterGreeting}
+                            </p>
+
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                              {CAKE_SURPRISE_WISH.letterParagraphs.map((para, idx) => (
+                                <p
+                                  key={idx}
+                                  className="font-serif"
+                                  style={{
+                                    fontSize: 'clamp(0.98rem, 1.9vw, 1.08rem)',
+                                    lineHeight: 1.62,
+                                    color: '#3c1b54',
+                                    fontWeight: 600,
+                                  }}
+                                >
+                                  {para}
+                                </p>
+                              ))}
+
+                              <div className="letter-tanglish-callout">
+                                <p
+                                  className="font-hand"
+                                  style={{ fontSize: '1.42rem', color: '#5b1e74', fontWeight: 700 }}
+                                >
+                                  “{CAKE_SURPRISE_WISH.letterTanglish}”
+                                </p>
+                              </div>
+                            </div>
+
+                            <p
+                              className="font-hand"
+                              style={{
+                                fontSize: '1.46rem',
+                                color: '#9e3b76',
+                                fontWeight: 700,
+                                textAlign: 'right',
+                                marginTop: 14,
+                              }}
+                            >
+                              {CAKE_SURPRISE_WISH.letterSignature}
+                            </p>
+                          </div>
+                        </motion.article>
+                      )}
+                    </AnimatePresence>
+                  </div>
 
                   {/* Cute Post-Blow Birthday Fortune Wish Picker */}
                   <div
                     style={{
-                      maxWidth: 520,
+                      maxWidth: 660,
                       width: '100%',
                       padding: '14px 18px',
                       borderRadius: 18,
@@ -928,13 +1151,14 @@ export default function MagicalCake({
                     )}
                     <button
                       type="button"
-                      onClick={() =>
+                      onClick={() => {
+                        onWishSparkleSound?.();
                         setFortuneIndex((prev) =>
                           prev === null
                             ? 0
                             : (prev + 1) % BIRTHDAY_FORTUNE_NOTES.length
-                        )
-                      }
+                        );
+                      }}
                       style={{
                         padding: '8px 18px',
                         borderRadius: 999,
