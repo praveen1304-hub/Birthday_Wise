@@ -1,0 +1,348 @@
+:root {
+  --bg-cream: #fff7fa;
+  --bg-blush: #ffedf5;
+  --bg-lilac: #f4ebff;
+  --pink-primary: #ff9bc3;
+  --pink-deep: #e25f95;
+  --pastel-pink: #f4bbd5;
+  --soft-rose: #ffe3ef;
+  --lavender: #c6a7f7;
+  --lilac-deep: #8b5fc7;
+  --magical-gold: #f0b958;
+  --ink-plum: #482158;
+  --ink-muted: #725082;
+  --white: #ffffff;
+
+  --glass-border: rgba(255, 166, 204, 0.52);
+  --glass-border-lilac: rgba(198, 167, 247, 0.48);
+
+  --font-display: 'Fredoka', 'Playfair Display', Georgia, serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Quicksand', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', 'Dancing Script', cursive;
+  --font-script: 'Dancing Script', cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg-cream);
+  color: var(--ink-plum);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 15% 12%, rgba(255, 214, 232, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 86% 24%, rgba(224, 201, 255, 0.65) 0%, transparent 46%),
+    radial-gradient(circle at 50% 82%, rgba(255, 234, 206, 0.55) 0%, transparent 50%),
+    linear-gradient(180deg, #fff9fc 0%, #fff0f7 52%, #f7efff 100%);
+  color: var(--ink-plum);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection {
+  background: rgba(255, 155, 195, 0.35);
+  color: var(--ink-plum);
+}
+
+/* Cute pastel scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff1f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff9bc3, #c6a7f7);
+  border-radius: 999px;
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.text-gradient-magic {
+  background: linear-gradient(125deg, #d84384 0%, #864cc4 55%, #e27c53 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, #d64f8a 0%, #9b5de5 55%, #df9b36 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cute Milky-White Rose Cards (No heavy scroll-jank blur) */
+.glass-panel {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 241, 248, 0.92) 100%);
+  border: 2px solid rgba(255, 180, 212, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 14px 36px rgba(224, 134, 178, 0.2);
+  border-radius: 28px;
+  color: var(--ink-plum);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(226, 95, 149, 0.62);
+  box-shadow: inset 0 1px 0 #ffffff, 0 18px 42px rgba(224, 134, 178, 0.3);
+}
+
+.glass-hud {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 250, 253, 0.9) !important;
+}
+
+.glass-pill {
+  background: linear-gradient(135deg, rgba(255, 224, 238, 0.95), rgba(237, 224, 255, 0.95));
+  border: 1.5px solid rgba(255, 166, 204, 0.7);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8f3b74;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(226, 132, 175, 0.16);
+}
+
+.cute-sticker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px dashed #ff9bc3;
+  color: #7c2b6c;
+  font-weight: 700;
+  font-size: 0.84rem;
+  box-shadow: 0 6px 16px rgba(226, 132, 175, 0.16);
+}
+
+/* Section Layout (Slide View) */
+.universe-section {
+  position: relative;
+  min-height: 100dvh;
+  padding: 98px 24px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  overflow-x: clip;
+}
+
+.section-constellation-divider {
+  width: min(260px, 60vw);
+  height: 2px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(255, 155, 195, 0.6), rgba(198, 167, 247, 0.6), transparent);
+  position: relative;
+  border-radius: 999px;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.95rem, 4.2vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  margin: 14px 0 12px;
+}
+
+.section-subtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(1.02rem, 1.9vw, 1.22rem);
+  font-weight: 600;
+  color: var(--ink-muted);
+  max-width: 660px;
+  margin: 0 auto;
+}
+
+/* Cute Pastel Coquette Buttons */
+.magic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: linear-gradient(135deg, #ff9cc4 0%, #d4a6ff 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  box-shadow: 0 10px 26px rgba(232, 121, 173, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+.magic-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.magic-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.magic-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 34px rgba(226, 95, 149, 0.44);
+}
+
+.magic-btn:active {
+  transform: scale(0.97);
+}
+
+.magic-btn-gold {
+  background: linear-gradient(135deg, #ff85b3 0%, #ffa8c8 48%, #f8c876 100%);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.magic-btn-ghost {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid rgba(255, 166, 204, 0.72);
+  color: #7c356c;
+  box-shadow: 0 6px 18px rgba(224, 134, 178, 0.14);
+}
+
+.magic-btn-ghost:hover {
+  background: #ffeef6;
+  border-color: #e25f95;
+}
+
+/* Soft ambient pastel aura blobs */
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+  transform: translateZ(0);
+}
+
+/* Luxury Parchment Stationery for Secret Letter */
+.letter-paper {
+  position: relative;
+  background: linear-gradient(165deg, #fffdfb 0%, #fff2f8 52%, #fbeeff 100%);
+  color: #482158;
+  border-radius: 22px;
+  border: 2px solid #ffd5e6;
+  box-shadow: 0 20px 52px rgba(224, 134, 178, 0.25);
+}
+
+.letter-paper-inner-frame {
+  border: 1.5px dashed rgba(214, 121, 166, 0.42);
+  border-radius: 16px;
+  padding: clamp(22px, 4.5vw, 42px);
+  position: relative;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(244, 187, 213, 0.18) 36px
+  );
+}
+
+.letter-tanglish-callout {
+  background: linear-gradient(135deg, rgba(255, 214, 232, 0.55), rgba(232, 214, 255, 0.5));
+  border-left: 4px solid #e25f95;
+  border-radius: 0 14px 14px 0;
+  padding: 12px 16px;
+}
+
+/* Cute Pastel Loading Screen */
+.universe-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at center, #fff2f8 0%, #ffe6f2 55%, #f4ebff 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  text-align: center;
+  padding: 24px;
+}
+
+.loader-crest {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2.5px solid #ffb8d2;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ffffff, #ffe3ef);
+  box-shadow: 0 12px 32px rgba(232, 134, 178, 0.3);
+}
+
+.loader-bar-track {
+  width: min(280px, 75vw);
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 184, 210, 0.28);
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff9bc3, #c6a7f7, #f5c96b);
+}

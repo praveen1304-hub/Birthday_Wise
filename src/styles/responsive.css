@@ -1,0 +1,188 @@
+/* Mobile-first responsive adjustments & reduced-motion accessibility */
+
+/* Keep photo and video previews within the visible viewport, sized dynamically to each photo/video. */
+.media-preview-modal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  min-width: min(290px, calc(100vw - 24px));
+  max-width: min(760px, calc(100vw - 24px));
+  margin: auto;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 46px clamp(14px, 3vw, 22px) 16px;
+  position: relative;
+  text-align: center;
+  background: #ffffff;
+}
+
+.media-preview-frame,
+.media-preview-video-frame {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: 6px;
+  border: 2px solid #ffd5e6;
+  box-shadow: 0 10px 24px rgba(226, 95, 149, 0.16);
+}
+
+.media-preview-media {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(680px, calc(100vw - 68px));
+  max-height: calc(100vh - 210px);
+  max-height: calc(100dvh - 210px);
+  object-fit: contain;
+}
+
+.media-preview-video-frame {
+  border-radius: 16px;
+  background: #fff0f7;
+  margin-bottom: 0;
+  padding: 6px;
+}
+
+.media-preview-video {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(720px, calc(100vw - 68px));
+  max-height: calc(100vh - 148px);
+  max-height: calc(100dvh - 148px);
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.media-preview-fallback {
+  min-height: 80px;
+  flex: 1 1 auto;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  overflow: hidden;
+  padding: clamp(12px, 4vh, 32px) 16px;
+  border-radius: 16px;
+  border: 2px dashed #ffb8d2;
+  background: #fff6fa;
+}
+
+/* Pasted Top-Left & Top-Right Polaroids per Slide */
+@media (max-width: 1120px) {
+  .slide-corner-photos-layer {
+    position: relative !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    gap: 18px !important;
+    padding: 86px 16px 0 !important;
+    margin-bottom: -56px !important;
+    pointer-events: auto !important;
+  }
+
+  .slide-corner-photo-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 126px !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .universe-section {
+    padding: 96px 18px 72px;
+  }
+
+  .timeline-line {
+    left: 24px !important;
+    transform: none !important;
+  }
+
+  .timeline-card-row {
+    justify-content: flex-start !important;
+    padding-left: 56px !important;
+    padding-right: 0 !important;
+  }
+
+  .timeline-node-dot {
+    left: 24px !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .media-preview-modal {
+    padding: 44px 12px 14px;
+  }
+
+  .media-preview-media {
+    max-width: calc(100vw - 56px);
+    max-height: calc(100dvh - 190px);
+  }
+
+  .media-preview-video {
+    max-width: calc(100vw - 56px);
+    max-height: calc(100dvh - 140px);
+  }
+
+  .universe-section {
+    padding: 86px 14px 64px;
+    min-height: auto;
+  }
+
+  .glass-panel {
+    border-radius: 18px;
+  }
+
+  .magic-btn {
+    padding: 13px 22px;
+    font-size: 0.85rem;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .countdown-wish-card {
+    padding: 20px 14px !important;
+    border-radius: 22px !important;
+  }
+
+  .envelope-body {
+    height: 230px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .shooting-star,
+  .butterfly-wrap {
+    animation: none !important;
+  }
+}
